@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maths Quest: Times Table Island</title>
+<style>
+:root{--ink:#f7fbff;--gold:#ffd166;--cyan:#70e1ff;--panel:#102b50;--good:#55e69b;--bad:#ff7185}
+*{box-sizing:border-box}body{margin:0;font-family:Trebuchet MS,Arial,sans-serif;color:var(--ink);background:#07172d;min-height:100vh}
+.sky{min-height:100vh;position:relative;overflow:hidden;background:linear-gradient(180deg,#102c58 0%,#276b91 48%,#1b826e 100%)}
+.sky:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 15%,#fff7 0 2px,transparent 3px),radial-gradient(circle at 80% 24%,#fff8 0 2px,transparent 3px),radial-gradient(circle at 60% 10%,#fff7 0 2px,transparent 3px);background-size:130px 100px;opacity:.7}
+.moon{position:absolute;right:8%;top:45px;width:85px;height:85px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 45px #ffe9a8aa}
+.mountain{position:absolute;bottom:23%;width:0;height:0;border-left:170px solid transparent;border-right:170px solid transparent;border-bottom:260px solid #254e69;filter:drop-shadow(0 8px 0 #173d57)}
+.m1{left:-80px}.m2{right:-95px;border-bottom-color:#35647a;transform:scale(.8)}
+.island{position:absolute;bottom:-10%;left:-5%;width:110%;height:43%;background:linear-gradient(#2e9b67,#12533f);border-radius:50% 50% 0 0/20% 20% 0 0;box-shadow:inset 0 18px 0 #6ecb78}
+.path{position:absolute;bottom:4%;left:8%;width:84%;height:26%;border-top:14px dashed #e9c878;border-radius:50%;transform:rotate(-3deg);opacity:.9}
+.palm{position:absolute;bottom:20%;font-size:70px;filter:drop-shadow(0 6px 2px #123)}
+.wrap{position:relative;z-index:2;max-width:1000px;margin:auto;padding:22px 16px 50px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font-size:13px;letter-spacing:2px;font-weight:bold;color:#bcefff}
+.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{background:#082441cc;border:1px solid #9ce8ff66;border-radius:14px;padding:8px 13px;font-weight:bold}
+.hero{text-align:center;padding:20px 10px 8px}.hero h1{font-size:clamp(32px,6vw,58px);margin:5px 0;text-shadow:0 5px 0 #143956,0 0 22px #70e1ff88}.hero p{margin:0;color:#e1f7ff}
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+.zone{border:2px solid #ffffff55;border-radius:20px;padding:15px;text-align:center;background:linear-gradient(160deg,#ffffff25,#061e3caa);box-shadow:0 10px 22px #03172b66;cursor:pointer;transition:.2s;min-height:170px}
+.zone:hover{transform:translateY(-5px);border-color:var(--gold)}.zone .emoji{font-size:48px;display:block}.zone h3{margin:5px 0;color:var(--gold)}.zone p{margin:3px 0;font-size:13px;color:#e0f6ff}.zone small{display:block;margin-top:8px;color:#aeeeff}
+.card{background:#082442ed;border:2px solid #8fe5ff66;border-radius:22px;padding:22px;box-shadow:0 18px 35px #03172b88;max-width:760px;margin:18px auto;text-align:center}
+.hidden{display:none!important}.progress{height:12px;background:#183e60;border-radius:20px;overflow:hidden;margin:14px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#50e3a4,#ffe17c);transition:.3s}
+.level{color:var(--cyan);font-weight:bold;letter-spacing:1px;font-size:13px}.question{font-size:clamp(22px,4vw,34px);font-weight:bold;line-height:1.3;margin:20px 0;color:white}
+.hint{font-size:14px;color:#c6e8f4;margin-top:-8px}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px auto;max-width:540px}
+.answer{padding:14px 10px;border:2px solid #70cde8;border-radius:13px;background:#16466b;color:white;font-size:20px;font-weight:bold;cursor:pointer;transition:.15s}
+.answer:hover{background:#246b91;transform:scale(1.02)}.answer:disabled{cursor:default;opacity:.8}
+input{width:min(280px,100%);padding:14px;border-radius:12px;border:2px solid var(--cyan);font-size:22px;text-align:center;background:#f5fbff;color:#102b50;font-weight:bold}
+.btn{border:0;border-radius:13px;padding:13px 22px;background:linear-gradient(#ffe58a,#f4ad39);color:#352308;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 5px 0 #a86c21;margin:5px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a86c21}
+.feedback{min-height:32px;font-size:17px;font-weight:bold;margin:10px}.good{color:var(--good)}.bad{color:var(--bad)}
+.buddy{font-size:52px;margin:2px}.footer{text-align:center;color:#c7e9f6;font-size:12px;margin-top:25px}
+@media(max-width:650px){.map{grid-template-columns:1fr}.zone{min-height:130px}.zone .emoji{font-size:38px}.stats{font-size:13px}.card{padding:16px}.answers{gap:8px}.answer{font-size:18px}}
+</style></head>
+<body><div class="sky">
+<div class="moon"></div><div class="mountain m1"></div><div class="mountain m2"></div><div class="island"></div><div class="path"></div>
+<div class="palm" style="left:3%">🌴</div><div class="palm" style="right:4%;bottom:19%">🌴</div>
+<div class="wrap">
+<div class="top"><div class="brand">🏝️ MATHS QUEST · LEARNING ADVENTURE</div><div class="stats"><div class="stat">⭐ <span id="stars">0</span></div><div class="stat">❤️ <span id="lives">3</span></div><div class="stat">🏆 <span id="best">0</span></div></div></div>
+<div class="hero"><h1>Times Table Island</h1><p>Unlock the island by mastering multiplication and division!</p></div>
+<section id="home">
+<div class="map">
+<div class="zone" onclick="startGame('2')"><span class="emoji">🐢</span><h3>Double Cove</h3><p>2 times table · division facts</p><small>Explore the 2× facts</small></div>
+<div class="zone" onclick="startGame('4')"><span class="emoji">🦜</span><h3>Four Falls</h3><p>4 times table · division facts</p><small>Explore the 4× facts</small></div>
+<div class="zone" onclick="startGame('8')"><span class="emoji">🐉</span><h3>Eight Peak</h3><p>8 times table · division facts</p><small>Explore the 8× facts</small></div>
+</div>
+<div class="card"><div class="buddy">🧭</div><h2>Explorer's mission</h2><p>Answer 30 questions to collect stars. Discover how the 2, 4 and 8 times tables are connected. Choose a zone to begin, or take the full island challenge.</p><button class="btn" onclick="startGame('all')">🚀 Start full island challenge</button></div>
+</section>
+<section id="game" class="card hidden">
+<div class="level" id="level">DOUBLE COVE</div><div class="progress"><div class="bar" id="bar"></div></div>
+<div style="display:flex;justify-content:space-between;color:#c6e8f4;font-size:13px"><span id="counter">Question 1 of 10</span><span id="streak">🔥 Streak: 0</span></div>
+<div class="buddy" id="buddy">🐢</div><div class="question" id="question"></div><div class="hint" id="hint"></div>
+<div id="choices" class="answers"></div>
+<div id="typed" class="hidden"><input id="entry" type="text" inputmode="text" placeholder="Your answer"><br><button class="btn" onclick="submitTyped()">Submit answer</button></div>
+<div class="feedback" id="feedback"></div><button id="next" class="btn hidden" onclick="nextQuestion()">Continue ➜</button>
+</section>
+<section id="finish" class="card hidden"><div class="buddy">🏆</div><h2 id="finishTitle">Island explorer!</h2><p id="finishText"></p><div style="font-size:28px;margin:15px">⭐ ⭐ ⭐</div><button class="btn" onclick="startGame('all')">Play again</button><button class="btn" onclick="goHome()">Island map</button></section>
+<div class="footer">Think it · Double it · Divide it · Master it!</div>
+</div></div>
+<script>
+const bank = [
+{z:'2',q:'If 2 × 6 = 12, what is 4 × 6?',a:'24',h:'Double the product of 2 × 6.',o:['18','24','12','36']},
+{z:'2',q:'If 4 × 3 = 12, what is 8 × 3?',a:'24',h:'Double 12 to find the 8 times fact.',o:['16','20','24','32']},
+{z:'2',q:'What is 32 ÷ 4?',a:'8',h:'Think: 4 × what = 32?',o:['6','7','8','9']},
+{z:'2',q:'What is 32 ÷ 8?',a:'4',h:'Use the inverse of 8 × 4 = 32.',o:['2','4','6','8']},
+{z:'2',q:'Complete: 2 × 9 = 18, so 4 × 9 = ___.',a:'36',h:'Double 18.',o:['27','36','45','54']},
+{z:'2',q:'If 8 × 5 = 40, what is 40 ÷ 8?',a:'5',h:'Which number multiplied by 8 makes 40?',o:['4','5','6','8']},
+{z:'2',q:'Which is greater: 4 × 4 or 8 × 2?',a:'equal',h:'Work out both products.',o:['4 × 4','8 × 2','They are equal','Cannot tell']},
+{z:'2',q:'A number multiplied by 4 is 20. What is it multiplied by 8?',a:'40',h:'Find the number, then double the product.',o:['20','30','40','50']},
+{z:'2',q:'There are 24 sweets shared equally between 8 children. How many each?',a:'3',h:'Use 24 ÷ 8.',o:['2','3','4','6']},
+{z:'2',q:'Which fact checks 48 ÷ 8 = 6?',a:'8 × 6 = 48',h:'Use multiplication to check division.',o:['8 × 5 = 48','8 × 6 = 48','8 × 7 = 48','8 × 8 = 48']},
+{z:'4',q:'If 4 × 7 = 28, what is 8 × 7?',a:'56',h:'Double 28.',o:['42','48','56','64']},
+{z:'4',q:'What is 64 ÷ 8?',a:'8',h:'Think: 8 × what = 64?',o:['6','7','8','9']},
+{z:'4',q:'What is 48 ÷ 4?',a:'12',h:'Think: 4 × what = 48?',o:['10','11','12','14']},
+{z:'4',q:'Complete: 4 × 8 = 32, so 8 × 8 = ___.',a:'64',h:'Double 32.',o:['40','48','56','64']},
+{z:'4',q:'A number multiplied by 8 is 40. What is the number?',a:'5',h:'Use 40 ÷ 8.',o:['4','5','6','8']},
+{z:'4',q:'There are 4 bags with 8 marbles in each. How many marbles?',a:'32',h:'Use 4 × 8.',o:['24','28','32','36']},
+{z:'4',q:'32 cubes are shared equally into 4 groups. How many in each group?',a:'8',h:'Use 32 ÷ 4.',o:['4','6','8','12']},
+{z:'4',q:'If 2 × 9 = 18, how can you find 8 × 9?',a:'Double twice',h:'First double to get 4 × 9, then double again.',o:['Add 9 once','Double twice','Halve once','Subtract 2']},
+{z:'4',q:'A teacher has 8 rows of 4 chairs. How many chairs?',a:'32',h:'Use 8 × 4.',o:['24','28','32','36']},
+{z:'4',q:'Which division is the inverse of 8 × 6 = 48?',a:'48 ÷ 8 = 6',h:'The product becomes the starting number.',o:['48 ÷ 6 = 6','48 ÷ 8 = 6','8 ÷ 48 = 6','48 ÷ 8 = 8']},
+{z:'8',q:'If 4 × 6 = 24, what is 8 × 6?',a:'48',h:'Double 24.',o:['36','42','48','54']},
+{z:'8',q:'What is 72 ÷ 8?',a:'9',h:'Think: 8 × what = 72?',o:['7','8','9','10']},
+{z:'8',q:'What is 56 ÷ 4?',a:'14',h:'Use the 4 times table.',o:['12','13','14','16']},
+{z:'8',q:'A number multiplied by 4 is 36. What is the same number multiplied by 8?',a:'72',h:'Double 36.',o:['54','64','72','81']},
+{z:'8',q:'There are 8 boxes with 6 pencils in each. How many pencils?',a:'48',h:'Use 8 × 6.',o:['42','46','48','56']},
+{z:'8',q:'48 pencils are shared equally among 8 children. How many each?',a:'6',h:'Use 48 ÷ 8.',o:['4','5','6','8']},
+{z:'8',q:'Which pair are both correct?',a:'8 × 7 = 56 and 56 ÷ 8 = 7',h:'Check the multiplication and division fact family.',o:['8 × 7 = 54 and 56 ÷ 8 = 7','8 × 7 = 56 and 56 ÷ 8 = 7','8 × 7 = 56 and 56 ÷ 8 = 8','8 × 7 = 64 and 56 ÷ 8 = 7']},
+{z:'8',q:'A number is doubled to make 18. What is the original number multiplied by 8?',a:'72',h:'Find the original number first, then multiply by 8.',o:['36','54','72','81']},
+{z:'8',q:'A baker puts 8 rolls on each tray. There are 7 trays. How many rolls?',a:'56',h:'Use 8 × 7.',o:['48','54','56','64']},
+{z:'8',q:'64 counters are shared equally into 8 groups. How many counters in each group?',a:'8',h:'Use 64 ÷ 8.',o:['6','7','8','9']}
+];
+let mode='all',pool=[],index=0,stars=0,lives=3,streak=0,answered=false,high=0;try{high=Number(localStorage.getItem('mqHigh')||0)}catch(e){}
+document.getElementById('best').textContent=high;
+function startGame(m){mode=m;pool=m==='all'?[...bank]:bank.filter(x=>x.z===m);index=0;stars=0;lives=3;streak=0;document.getElementById('stars').textContent=0;document.getElementById('lives').textContent=3;document.getElementById('home').classList.add('hidden');document.getElementById('finish').classList.add('hidden');document.getElementById('game').classList.remove('hidden');showQuestion();}
+function showQuestion(){answered=false;let item=pool[index];document.getElementById('level').textContent=item.z==='2'?'🐢 DOUBLE COVE':item.z==='4'?'🦜 FOUR FALLS':'🐉 EIGHT PEAK';document.getElementById('counter').textContent=`Question ${index+1} of ${pool.length}`;document.getElementById('bar').style.width=(index/pool.length*100)+'%';document.getElementById('streak').textContent='🔥 Streak: '+streak;document.getElementById('buddy').textContent=item.z==='2'?'🐢':item.z==='4'?'🦜':'🐉';document.getElementById('question').textContent=item.q;document.getElementById('hint').textContent='Explorer hint: '+item.h;document.getElementById('feedback').textContent='';document.getElementById('next').classList.add('hidden');document.getElementById('typed').classList.add('hidden');let c=document.getElementById('choices');c.innerHTML='';item.o.forEach(v=>{let b=document.createElement('button');b.className='answer';b.textContent=v;b.onclick=()=>choose(v,b);c.appendChild(b)});document.getElementById('choices').classList.remove('hidden');}
+function choose(v,b){if(answered)return;answered=true;let item=pool[index],ok=normal(v)===normal(item.a);Array.from(document.querySelectorAll('.answer')).forEach(x=>x.disabled=true);result(ok);}
+function normal(s){return String(s).toLowerCase().replace(/\s+/g,'').replace(/[×]/g,'x').replace(/[÷]/g,'/');}
+function result(ok){let f=document.getElementById('feedback');if(ok){stars+=10;streak++;f.textContent='✨ Brilliant! Correct answer. +10 stars';f.className='feedback good';}else{lives--;streak=0;f.textContent='💫 Not quite! Correct answer: '+pool[index].a;f.className='feedback bad';}document.getElementById('stars').textContent=stars;document.getElementById('lives').textContent=lives;document.getElementById('streak').textContent='🔥 Streak: '+streak;document.getElementById('next').classList.remove('hidden');}
+function nextQuestion(){if(lives<=0){finish(false);return;}index++;if(index>=pool.length){finish(true);return;}showQuestion();}
+function finish(won){document.getElementById('game').classList.add('hidden');document.getElementById('finish').classList.remove('hidden');let old=high;if(stars>high){high=stars;try{localStorage.setItem('mqHigh',high)}catch(e){};document.getElementById('best').textContent=high;}document.getElementById('finishTitle').textContent=won?'🏆 Island explorer!':'💪 Keep practising, explorer!';document.getElementById('finishText').textContent=`You collected ${stars} stars. You answered ${index+(won?1:0)} questions. ${stars>old?'That is your new best score!':'Try again to collect even more stars!'}`;}
+function goHome(){document.getElementById('game').classList.add('hidden');document.getElementById('finish').classList.add('hidden');document.getElementById('home').classList.remove('hidden');}
+</script></body></html>
