@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Number Quest 1 to 100</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Trebuchet MS",Arial,sans-serif;color:#26324b;background:linear-gradient(135deg,#fff0f7,#eaf7ff 52%,#fff7dd);min-height:100vh}
+header{text-align:center;padding:23px 14px 20px;color:white;background:linear-gradient(110deg,#7857cf,#e86ca8,#50bce8);border-radius:0 0 30px 30px}header .emoji{font-size:32px}h1{margin:4px;font-size:clamp(25px,5vw,40px)}header p{margin:7px 0 0;font-weight:bold}
+main{max-width:980px;margin:20px auto;padding:0 13px 35px}.status{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.pill{background:#fff;border-radius:18px;padding:10px 15px;font-weight:900;box-shadow:0 3px 12px #485b7618}
+.progress{height:12px;background:#ffffffc9;border-radius:20px;overflow:hidden;margin:14px 0 17px}#progressFill{height:100%;width:0;background:linear-gradient(90deg,#ff70ad,#ffda70,#64d6a7);transition:width .25s}
+.panel{background:#fff;border:3px solid white;border-radius:24px;padding:17px;box-shadow:0 7px 20px #4a5a7518}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.top h2{margin:0;color:#7356c5;font-size:22px}
+.instruction{margin:11px 0 16px;background:#fff7d9;border:2px solid #ffe7a3;padding:11px 13px;border-radius:14px;line-height:1.4}
+.board{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;max-width:790px;margin:0 auto}
+.cell{aspect-ratio:1;min-width:0;border-radius:9px;border:2px solid #d1e9fa;background:#eaf5ff;display:flex;align-items:center;justify-content:center;font-size:clamp(12px,2.1vw,21px);font-weight:900;color:#2c4770}
+.cell:nth-child(4n+1){background:#fff0f7;border-color:#ffd7e9}.cell:nth-child(4n+2){background:#f2efff;border-color:#ded5ff}.cell:nth-child(4n+3){background:#effcf5;border-color:#d0f2df}
+.cell input{width:100%;height:100%;min-width:0;border:0;border-radius:7px;text-align:center;padding:0;background:#fff9d8;color:#6446b5;font:inherit;font-weight:900;outline:0}
+.cell input:focus{outline:3px solid #ffacd0;background:#fff}.cell input.correct{background:#d9f9e8;color:#176b48}.cell input.wrong{background:#ffe0e7;color:#a62e57}
+.buttons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0 4px}button{border:0;border-radius:15px;padding:13px 19px;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #00000018}
+#check{background:#64d6a7;color:#174c3a}#hint{background:#ffe08a;color:#634b10}#restart{background:#dcd5ff;color:#49368b}#next{background:linear-gradient(100deg,#7857cf,#e86ca8);color:#fff;padding:14px 23px}
+#feedback{display:none;text-align:center;margin:14px auto 0;padding:12px;border-radius:15px;font-weight:900;max-width:650px}#nextWrap{text-align:center;margin-top:14px;display:none}
+#finish{display:none;text-align:center;background:white;border:4px dashed #8d76dc;border-radius:24px;padding:25px;margin-top:18px}#finish .big{font-size:45px;color:#7356c5}
+.note{text-align:center;color:#74819a;font-size:13px;margin:13px 0}
+@media(max-width:560px){.panel{padding:10px}.board{gap:3px}.cell{border-radius:5px;border-width:1px}.cell input{border-radius:4px}.pill{font-size:13px;padding:9px 11px}}
+</style></head><body>
+<header><div class="emoji">🔢 🌈 ⭐ 🏆</div><h1>NUMBER QUEST: 1 TO 100</h1><p>Fill the missing numbers on the FULL 100-square!</p></header>
+<main>
+<div class="status"><div class="pill">🗺️ <span id="levelLabel">Level 1 of 10</span></div><div class="pill">⭐ Stars: <span id="stars">0</span></div><div class="pill">⬜ Empty boxes: <span id="blankLabel">8</span></div></div>
+<div class="progress"><div id="progressFill"></div></div>
+<section class="panel" id="game">
+<div class="top"><h2 id="levelTitle">🌟 Level 1: Let's begin!</h2><b id="countLabel">0 / 8 filled</b></div>
+<div class="instruction" id="instruction">All numbers from 1 to 100 are on the board. Some boxes are empty. Fill every empty box to unlock the next level.</div>
+<div class="board" id="board" aria-label="Full 1 to 100 number checkerboard"></div>
+<div class="buttons"><button id="check" type="button">✓ Check my answers</button><button id="hint" type="button">💡 Give me a hint</button><button id="restart" type="button">↻ Restart level</button></div>
+<div id="feedback" role="status" aria-live="polite"></div><div id="nextWrap"><button id="next" type="button">Next level ➜</button></div>
+<div class="note">Look across each row: the numbers go up by 1. Each new row starts with the next ten.</div>
+</section>
+<section id="finish"><div class="big">🎉 🥇 🎉</div><h2>You completed the FULL 100-square!</h2><p id="finalMessage">Amazing counting!</p><button id="playAgain" style="background:#ffe08a;color:#604b13">Play again ↻</button></section>
+</main>
+<script>
+const levels=[
+{name:"Let's begin!",blanks:8},{name:"Number Explorer",blanks:12},{name:"Counting Star",blanks:16},{name:"Tens Tracker",blanks:20},{name:"Pattern Pro",blanks:24},{name:"Number Ninja",blanks:28},{name:"Super Counter",blanks:32},{name:"Number Champion",blanks:36},{name:"Almost a Master!",blanks:42},{name:"100-Square Master",blanks:50}
+];
+let level=0,stars=0,solved=false,missing=[];
+const $=id=>document.getElementById(id),board=$("board");
+function chooseMissing(count,lv){
+ // Spread missing boxes across the entire 1–100 board, avoiding a single clustered section.
+ let chosen=new Set(),seed=173+lv*97;
+ while(chosen.size<count){seed=(seed*37+23)%1009;let n=1+(seed%100);chosen.add(n)}
+ return [...chosen].sort((a,b)=>a-b);
+}
+function render(){
+ const cfg=levels[level];solved=false;missing=chooseMissing(cfg.blanks,level);
+ $("levelLabel").textContent=`Level ${level+1} of 10`;$("stars").textContent=stars;
+ $("blankLabel").textContent=cfg.blanks;$("levelTitle").textContent=`🌟 Level ${level+1}: ${cfg.name}`;
+ $("countLabel").textContent=`0 / ${cfg.blanks} filled`;
+ $("instruction").textContent=`This is the complete 1–100 checkerboard. Find and fill all ${cfg.blanks} empty boxes. Finish this board to unlock the next level.`;
+ $("progressFill").style.width=`${level*10}%`;$("feedback").style.display="none";$("nextWrap").style.display="none";$("next").textContent=level===9?"Collect your trophy 🏆":"Next level ➜";
+ board.innerHTML="";
+ for(let n=1;n<=100;n++){
+  const cell=document.createElement("div");cell.className="cell";
+  if(missing.includes(n)){
+   const input=document.createElement("input");input.type="number";input.inputMode="numeric";input.min=1;input.max=100;input.dataset.answer=n;input.setAttribute("aria-label",`Missing number ${n} in the 1 to 100 checkerboard`);input.autocomplete="off";
+   input.addEventListener("input",updateCount);input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();checkAnswers()}});
+   cell.appendChild(input);
+  }else{cell.textContent=n}
+  board.appendChild(cell);
+ }
+ $("game").style.display="block";$("finish").style.display="none";
+}
+function updateCount(){
+ const inputs=[...board.querySelectorAll("input")],filled=inputs.filter(x=>x.value.trim()!=="").length;
+ $("countLabel").textContent=`${filled} / ${inputs.length} filled`;
+ $("progressFill").style.width=`${((level+filled/inputs.length)/10)*100}%`;
+}
+function feedback(msg,good){const f=$("feedback");f.textContent=msg;f.style.display="block";f.style.background=good?"#e0faeb":"#fff0d8";f.style.color=good?"#176443":"#77500d"}
+function checkAnswers(){
+ if(solved)return;const inputs=[...board.querySelectorAll("input")];let allFilled=true,allCorrect=true,correct=0;
+ inputs.forEach(x=>{x.classList.remove("correct","wrong");if(!x.value.trim()){allFilled=false;allCorrect=false;return}if(Number(x.value)===Number(x.dataset.answer)){x.classList.add("correct");correct++}else{x.classList.add("wrong");allCorrect=false}});
+ if(!allFilled){feedback(`You have filled ${inputs.filter(x=>x.value.trim()).length} of ${inputs.length} empty boxes. Fill every box before moving on!`,false);return}
+ if(!allCorrect){feedback(`${correct} of ${inputs.length} are correct. Check the pink boxes and try again. Keep going! 💪`,false);return}
+ solved=true;stars+=inputs.length;$("stars").textContent=stars;$("countLabel").textContent=`${inputs.length} / ${inputs.length} complete`;$("progressFill").style.width=`${((level+1)/10)*100}%`;inputs.forEach(x=>x.disabled=true);
+ feedback("Fantastic! You completed this full 1–100 board correctly. The next set of empty boxes is unlocked! 🎉",true);$("nextWrap").style.display="block";
+}
+function nextLevel(){
+ if(!solved)return;
+ if(level<levels.length-1){level++;render();window.scrollTo({top:0,behavior:"smooth"})}
+ else{$("game").style.display="none";$("finish").style.display="block";$("finalMessage").textContent=`You filled ${stars} missing-number boxes across all 10 levels. You are a Number Quest champion!`;$("progressFill").style.width="100%";window.scrollTo({top:0,behavior:"smooth"})}
+}
+$("check").addEventListener("click",checkAnswers);$("next").addEventListener("click",nextLevel);$("restart").addEventListener("click",render);
+$("hint").addEventListener("click",()=>{const x=[...board.querySelectorAll("input")].find(i=>!i.value.trim());if(!x){feedback("You have filled every box. Press Check my answers! ⭐",true);return}const n=Number(x.dataset.answer);feedback(`Hint: Find the row that contains ${Math.floor((n-1)/10)*10+1} to ${Math.floor((n-1)/10)*10+10}. Count along to find the missing number.`,true);x.focus()});
+$("playAgain").addEventListener("click",()=>{level=0;stars=0;render();window.scrollTo({top:0,behavior:"smooth"})});
+render();
+</script></body></html>
