@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Year 2 Maths Quest – November & December</title>
+<style>
+:root{--ink:#24304b;--purple:#7651d5;--pink:#ff6da9;--blue:#54c9f2;--yellow:#ffda58;--green:#62d9a0}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:"Trebuchet MS",Arial,sans-serif;color:var(--ink);background:linear-gradient(130deg,#ffe68b,#ffd8e9 48%,#c8f1ff)}
+header{text-align:center;padding:18px 12px 8px}.brand{font-size:clamp(2rem,6vw,3.5rem);font-weight:1000;letter-spacing:-2px;color:#663db5;text-shadow:3px 3px white}.tag{font-weight:900;color:#705f94}
+.wrap{max-width:1000px;margin:auto;padding:12px 15px 35px}.stats{display:flex;gap:9px;justify-content:space-between;flex-wrap:wrap}.stat{background:white;border:3px solid white;border-radius:18px;padding:9px 14px;font-weight:1000;box-shadow:0 4px 0 #d9c8f2}
+.track{height:17px;background:white;border-radius:30px;margin:14px 0 18px;overflow:hidden;border:3px solid white}.fill{height:100%;width:0;background:linear-gradient(90deg,#62d9a0,#54c9f2,#9b7bff);transition:width .3s}
+.panel{background:rgba(255,255,255,.96);border:5px solid white;border-radius:28px;padding:clamp(18px,4vw,32px);text-align:center;box-shadow:0 10px 0 rgba(88,60,140,.15)}
+.hidden{display:none!important}.badge{display:inline-block;padding:7px 15px;border-radius:30px;background:#fff0a8;color:#765100;font-weight:1000;font-size:.9rem}
+h1{font-size:clamp(1.7rem,4vw,2.5rem);margin:12px 0 7px}.mascot{font-size:3.3rem;margin:8px}.intro{font-weight:700;color:#716b85;line-height:1.5}
+.worlds{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:20px 0}.world{border-radius:18px;padding:14px 9px;font-weight:1000;background:#eee7ff}.world:nth-child(2){background:#e0f7ff}.world:nth-child(3){background:#ffe6f0}.world:nth-child(4){background:#e3ffef}.world:nth-child(5){background:#fff2cf}.world:nth-child(6){background:#e9edff}.world span{display:block;font-size:1.8rem;margin-bottom:5px}
+button{font-family:inherit}.primary{border:0;border-radius:17px;padding:14px 25px;background:#704bd2;color:white;font-size:1.05rem;font-weight:1000;cursor:pointer;box-shadow:0 5px 0 #4b319c}.primary:disabled{opacity:.45;cursor:not-allowed}
+.question{font-size:clamp(1.6rem,4.5vw,2.7rem);font-weight:1000;margin:20px 0 10px;line-height:1.25}.hint{min-height:25px;color:#766f8b;font-weight:700}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:650px;margin:22px auto}.answer{border:0;border-radius:18px;padding:16px 9px;background:#eae3ff;color:#49328c;font-size:clamp(1.15rem,3vw,1.8rem);font-weight:1000;cursor:pointer;box-shadow:0 5px 0 #c6b5f0}.answer:nth-child(2){background:#dff6ff;box-shadow:0 5px 0 #a9dff1}.answer:nth-child(3){background:#ffe4ef;box-shadow:0 5px 0 #f2bdd2}.answer:nth-child(4){background:#e4ffef;box-shadow:0 5px 0 #b7e9ca}.answer:hover{transform:translateY(-2px)}.answer:disabled{cursor:default}
+.feedback{min-height:32px;font-size:1.15rem;font-weight:1000;margin:10px}.good{color:#16945c}.bad{color:#cf4778}
+.column{display:inline-block;text-align:right;background:#f4f0ff;border-radius:15px;padding:12px 28px;margin:5px auto 10px;font-family:ui-monospace,monospace;font-size:clamp(1.7rem,5vw,2.3rem);font-weight:900;line-height:1.35;white-space:pre;border-bottom:3px solid #7651d5}
+.mini-chart{display:flex;gap:9px;justify-content:center;align-items:end;height:120px;margin:15px auto 4px}.bar{width:48px;background:#8d70e8;border-radius:9px 9px 0 0;position:relative;min-height:15px}.bar b{position:absolute;bottom:-25px;left:0;right:0;font-size:.8rem}.bar em{position:absolute;top:-23px;left:0;right:0;font-style:normal;font-weight:1000}
+.note{font-size:.9rem;color:#827a96;font-weight:700;margin-top:32px}.medals{font-size:2.2rem;letter-spacing:5px;margin:15px}
+@media(max-width:520px){.stat{font-size:.85rem;padding:8px 10px}.answers{gap:9px}.answer{padding:14px 6px}}
+</style>
+</head>
+<body>
+<header><div class="brand">🚀 MATHS QUEST! 🌈</div><div class="tag">YEAR 2 • NOVEMBER & DECEMBER ADVENTURE</div></header>
+<div class="wrap">
+ <div class="stats">
+  <div class="stat">⭐ Stars: <span id="stars">0</span></div>
+  <div class="stat">🏅 Score: <span id="score">0</span></div>
+  <div class="stat">🗺️ World: <span id="world">1</span>/6</div>
+  <div class="stat">❓ Question: <span id="number">0</span>/30</div>
+ </div>
+ <div class="track"><div class="fill" id="progress"></div></div>
+ <section class="panel" id="home">
+  <div class="mascot">🦄</div><span class="badge">YOUR MATHS MISSION STARTS HERE!</span>
+  <h1>Welcome to Maths Quest!</h1>
+  <p class="intro">Explore six colourful worlds, solve 30 maths challenges and collect stars. Read each question carefully and choose the best answer. You can take your time!</p>
+  <div class="worlds">
+   <div class="world"><span>🔟</span>Place Value</div>
+   <div class="world"><span>➕</span>Column Addition</div>
+   <div class="world"><span>➖</span>Column Subtraction</div>
+   <div class="world"><span>📏</span>Length & Area</div>
+   <div class="world"><span>🚀</span>Skip Counting</div>
+   <div class="world"><span>📊</span>Data Detectives</div>
+  </div>
+  <button class="primary" onclick="start()">START MY QUEST 🎮</button>
+  <p class="note">30 questions • 6 worlds • Stars and a final trophy</p>
+ </section>
+ <section class="panel hidden" id="play">
+  <span class="badge" id="topic">WORLD 1</span>
+  <h1 id="worldTitle">Place Value Planet</h1>
+  <div class="mascot" id="emoji">🔟</div>
+  <div id="visual"></div>
+  <div class="question" id="question"></div>
+  <div class="hint" id="hint"></div>
+  <div class="answers" id="answers"></div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <button class="primary" id="next" onclick="next()" disabled>NEXT CHALLENGE ➜</button>
+ </section>
+ <section class="panel hidden" id="end">
+  <div class="mascot">🏆</div><span class="badge">QUEST COMPLETED!</span>
+  <h1>You did it, Maths Champion!</h1>
+  <div class="medals" id="medals">🌟 🏆 🌟</div>
+  <div class="question" style="font-size:2rem">Your score: <span id="final">0</span> / 30</div>
+  <p class="intro" id="message"></p>
+  <p style="font-size:1.2rem;font-weight:1000">Stars collected: <span id="finalStars">0</span> ⭐</p>
+  <button class="primary" onclick="again()">PLAY AGAIN 🔁</button>
+ </section>
+</div>
+<script>
+const Q=[
+{w:"Place Value Planet",e:"🔟",t:"PLACE VALUE • TENS & ONES",q:"What is the value of the 4 in 47?",a:["4","7","40","47"],c:2,h:"The 4 is in the tens place.",why:"4 tens = 40."},
+{w:"Place Value Planet",e:"🔟",t:"PLACE VALUE • PARTITION",q:"Which shows 63 partitioned into tens and ones?",a:["6 + 3","60 + 3","60 + 30","30 + 6"],c:1,h:"Think: 6 tens and 3 ones.",why:"63 = 60 + 3."},
+{w:"Place Value Planet",e:"🔟",t:"PLACE VALUE • ROUNDING",q:"Round 34 to the nearest 10.",a:["20","30","40","50"],c:1,h:"34 is closer to 30 than 40.",why:"The ones digit is 4, so round down to 30."},
+{w:"Place Value Planet",e:"🔟",t:"PLACE VALUE • EXCHANGE",q:"10 ones are the same as…",a:["1 ten","2 tens","10 tens","1 hundred"],c:0,h:"Ten ones can be exchanged for one ten.",why:"10 ones = 1 ten."},
+{w:"Place Value Planet",e:"🔟",t:"PLACE VALUE • MORE OR LESS",q:"What is 10 more than 56?",a:["46","57","60","66"],c:3,h:"Add one more ten.",why:"56 + 10 = 66."},
+
+{w:"Addition Mountain",e:"➕",t:"COLUMN ADDITION • NO RENAMING",q:"Add these numbers:",v:"  23\n+ 14\n────",a:["27","37","38","47"],c:1,h:"Add the ones, then add the tens.",why:"3 + 4 = 7 ones. 2 tens + 1 ten = 3 tens. Total 37.",col:true},
+{w:"Addition Mountain",e:"➕",t:"COLUMN ADDITION • NO RENAMING",q:"What is 42 + 15?",a:["47","55","57","67"],c:2,h:"2 + 5 ones, then 4 + 1 tens.",why:"42 + 15 = 57.",col:true,v:"  42\n+ 15\n────"},
+{w:"Addition Mountain",e:"➕",t:"COLUMN ADDITION • RENAMING",q:"Add these numbers:",v:"  28\n+ 17\n────",a:["35","44","45","55"],c:2,h:"8 + 7 ones makes 15. Exchange 10 ones for 1 ten.",why:"15 ones = 1 ten and 5 ones. Then 2 + 1 + 1 tens = 4 tens. Answer: 45.",col:true},
+{w:"Addition Mountain",e:"➕",t:"COLUMN ADDITION • RENAMING",q:"What is 36 + 27?",a:["53","62","63","73"],c:2,h:"6 + 7 = 13 ones. Remember to exchange 10 ones.",why:"13 ones = 1 ten and 3 ones; 3 + 2 + 1 tens = 6 tens. Answer: 63.",col:true,v:"  36\n+ 27\n────"},
+{w:"Addition Mountain",e:"➕",t:"ADDITION • REASONING",q:"Sam has 25 stickers. He gets 18 more. How many stickers now?",a:["33","42","43","53"],c:2,h:"Add 25 and 18. You will need to exchange 10 ones.",why:"25 + 18 = 43 stickers."},
+
+{w:"Subtraction Safari",e:"🦁",t:"COLUMN SUBTRACTION • NO RENAMING",q:"Subtract:",v:"  48\n− 23\n────",a:["15","25","26","35"],c:1,h:"Subtract the ones, then the tens.",why:"8 − 3 = 5 ones. 4 tens − 2 tens = 2 tens. Answer: 25.",col:true},
+{w:"Subtraction Safari",e:"🦁",t:"SUBTRACTION • NO RENAMING",q:"What is 67 − 24?",a:["33","43","44","53"],c:1,h:"Take away 4 ones and 2 tens.",why:"67 − 24 = 43."},
+{w:"Subtraction Safari",e:"🦁",t:"COLUMN SUBTRACTION • RENAMING",q:"Subtract:",v:"  52\n− 28\n────",a:["24","26","34","36"],c:0,h:"You cannot take 8 ones from 2 ones. Exchange 1 ten for 10 ones.",why:"52 becomes 4 tens and 12 ones. 12 − 8 = 4; 4 − 2 = 2. Answer: 24.",col:true},
+{w:"Subtraction Safari",e:"🦁",t:"SUBTRACTION • RENAMING",q:"What is 71 − 36?",a:["25","35","45","55"],c:1,h:"Exchange one ten so you can subtract 6 ones from 11 ones.",why:"71 becomes 6 tens and 11 ones. 11 − 6 = 5; 6 − 3 = 3. Answer: 35."},
+{w:"Subtraction Safari",e:"🦁",t:"SUBTRACTION • WORD PROBLEM",q:"There are 63 books. 27 are borrowed. How many are left?",a:["26","36","46","90"],c:1,h:"Work out 63 − 27. You need to exchange a ten.",why:"63 − 27 = 36 books."},
+
+{w:"Measuring Meadow",e:"📏",t:"LENGTH • STANDARD UNITS",q:"Which unit is best for measuring the length of a classroom?",a:["Centimetres only","Metres","Litres","Kilograms"],c:1,h:"A classroom is quite long. Choose a suitable length unit.",why:"Metres are useful for measuring larger lengths such as a classroom."},
+{w:"Measuring Meadow",e:"📏",t:"LENGTH • BENCHMARKS",q:"Which is closest to 1 metre?",a:["The width of a fingernail","A metre stick","A small button","A paper clip"],c:1,h:"Think of a measuring tool that is exactly one metre long.",why:"A metre stick is a one-metre benchmark."},
+{w:"Measuring Meadow",e:"📏",t:"LENGTH • COMPARE",q:"Which is longer?",a:["80 cm","1 metre","They are the same","Cannot compare"],c:1,h:"1 metre is the same as 100 centimetres.",why:"100 cm is longer than 80 cm."},
+{w:"Measuring Meadow",e:"📏",t:"AREA • COMPARE",q:"What does area measure?",a:["How much space a flat shape covers","How heavy an object is","How long a journey takes","How tall a person is"],c:0,h:"Area is about the space inside a 2D shape.",why:"Area tells us how much space a 2D shape occupies."},
+{w:"Measuring Meadow",e:"📏",t:"AREA • SQUARE METRE",q:"A square metre is a unit used to measure…",a:["Time","Area","Weight","Capacity"],c:1,h:"It measures the space covered by a surface.",why:"A square metre is a unit of area."},
+
+{w:"Counting Comet",e:"🚀",t:"SKIP COUNTING • 2s & 5s",q:"Count in 2s: 18, 20, 22, __",a:["23","24","25","26"],c:1,h:"Add 2 each time.",why:"22 + 2 = 24."},
+{w:"Counting Comet",e:"🚀",t:"SKIP COUNTING • 5s",q:"35, 40, 45, __, 55. What is missing?",a:["46","48","50","60"],c:2,h:"Add 5 each time.",why:"45 + 5 = 50."},
+{w:"Counting Comet",e:"🚀",t:"SKIP COUNTING • 10s & 100s",q:"What is 10 more than 80?",a:["70","81","90","100"],c:2,h:"Move forward one ten.",why:"80 + 10 = 90."},
+{w:"Counting Comet",e:"🚀",t:"SKIP COUNTING • HALVES",q:"Count in halves: 1, 1½, 2, __",a:["2½","3","3½","4"],c:0,h:"Add one half each time.",why:"2 + ½ = 2½."},
+{w:"Counting Comet",e:"🚀",t:"SKIP COUNTING • PROBLEM",q:"There are 5 wheels on each toy display. How many wheels are on 4 displays?",a:["9","15","20","25"],c:2,h:"Count 5, 10, 15, 20.",why:"4 groups of 5 = 20."},
+
+{w:"Data Detective Island",e:"📊",t:"DATA • TALLY CHART",q:"A tally chart shows 7 votes for cats and 4 for dogs. How many votes altogether?",a:["3","7","11","12"],c:2,h:"Add the votes for cats and dogs.",why:"7 + 4 = 11 votes."},
+{w:"Data Detective Island",e:"📊",t:"DATA • PICTOGRAM KEY",q:"In a pictogram, ⭐ = 2 children. What do ⭐⭐⭐⭐ represent?",a:["4 children","6 children","8 children","10 children"],c:2,h:"Each star stands for 2. Count in 2s.",why:"4 stars × 2 children = 8 children."},
+{w:"Data Detective Island",e:"📊",t:"DATA • BLOCK GRAPH",q:"A block graph shows 6 votes for red and 3 for blue. How many more votes for red?",a:["2","3","6","9"],c:1,h:"Find the difference between 6 and 3.",why:"6 − 3 = 3 more votes."},
+{w:"Data Detective Island",e:"📊",t:"DATA • BAR CHART",q:"Which chart uses bars to compare amounts?",a:["A bar chart","A calendar","A clock","A number line"],c:0,h:"Look for the name of the data display made with bars.",why:"A bar chart uses bars to represent and compare data."},
+{w:"Data Detective Island",e:"📊",t:"DATA • INTERPRET",q:"A class survey shows: football 8, swimming 5, dance 8. Which activities are most popular?",a:["Swimming only","Football only","Football and dance","All three"],c:2,h:"Find the largest number. There can be a tie.",why:"8 is the greatest number. Football and dance are tied."}
+];
+let i=0,score=0,stars=0,locked=false;
+const el=id=>document.getElementById(id);
+function start(){i=0;score=0;stars=0;el('home').classList.add('hidden');el('end').classList.add('hidden');el('play').classList.remove('hidden');render()}
+function update(){el('score').textContent=score;el('stars').textContent=stars;el('world').textContent=Math.min(6,Math.floor(i/5)+1);el('number').textContent=Math.min(i+1,30);el('progress').style.width=(i/30*100)+'%'}
+function render(){locked=false;const q=Q[i];el('topic').textContent=q.t;el('worldTitle').textContent=q.w;el('emoji').textContent=q.e;el('question').textContent=q.q;el('hint').textContent='';el('feedback').textContent='';el('feedback').className='feedback';el('next').disabled=true;el('next').textContent=i===29?'FINISH QUEST 🏆':'NEXT CHALLENGE ➜';el('visual').innerHTML=q.v?'<div class="column">'+q.v+'</div>':'';el('answers').innerHTML='';q.a.forEach((a,n)=>{let b=document.createElement('button');b.className='answer';b.textContent=a;b.onclick=()=>choose(n,b);el('answers').appendChild(b)});update()}
+function choose(n,btn){if(locked)return;locked=true;const q=Q[i],buttons=[...el('answers').children];buttons.forEach(b=>b.disabled=true);if(n===q.c){score++;stars++;btn.style.background='#b9f3d1';el('feedback').textContent=['Brilliant! 🌟','Super thinking! 🎉','You got it! 🚀','Maths magic! 🦄'][Math.floor(Math.random()*4)];el('feedback').classList.add('good')}else{btn.style.background='#ffd0df';buttons[q.c].style.background='#b9f3d1';el('feedback').textContent='Good try! 💛 Correct answer: '+q.a[q.c]+'.';el('feedback').classList.add('bad')}el('hint').textContent=q.why;update();el('next').disabled=false}
+function next(){if(!locked)return;i++;if(i===30){finish();return}render()}
+function finish(){el('play').classList.add('hidden');el('end').classList.remove('hidden');el('progress').style.width='100%';el('final').textContent=score;el('finalStars').textContent=stars;el('medals').textContent=score>=27?'🏆 🌟 🏆':score>=22?'🥇 ⭐ 🥇':score>=15?'⭐ ⭐ ⭐':'💪 🌟 💪';el('message').textContent=score>=27?'Outstanding! You are a Maths Quest Champion!':score>=22?'Fantastic work! Keep using your brilliant maths strategies.':score>=15?'Well done for completing every world. Keep practising!':'You finished the whole quest! Have another go and see how much more you can learn.'}
+function again(){el('end').classList.add('hidden');el('home').classList.remove('hidden');el('progress').style.width='0%';i=0;score=0;stars=0;update()}
+</script>
+</body>
+</html>
