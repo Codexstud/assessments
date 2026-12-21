@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maths Adventure – November & December</title>
+<style>
+:root{--ink:#26304b;--pink:#ff5fa2;--blue:#54c8ff;--yellow:#ffd84d;--green:#61d69b;--purple:#9b7bff}
+*{box-sizing:border-box} body{margin:0;font-family:"Trebuchet MS",Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff1a8,#ffd6e9 45%,#c9f2ff);min-height:100vh}
+header{padding:18px 16px 10px;text-align:center}.logo{font-size:clamp(2rem,5vw,3.4rem);font-weight:1000;letter-spacing:-2px;color:#6336b8;text-shadow:3px 3px 0 white}.sub{font-weight:800;color:#6b5a93}
+.wrap{max-width:1050px;margin:auto;padding:12px 16px 35px}.top{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin:8px 0 15px}.pill{background:white;border:3px solid #fff;border-radius:20px;padding:10px 16px;font-weight:900;box-shadow:0 4px 0 #d9c9f4}
+.progress{height:17px;background:#fff;border-radius:30px;overflow:hidden;border:3px solid white;margin:10px 0 20px}.bar{height:100%;width:0;background:linear-gradient(90deg,#61d69b,#54c8ff,#9b7bff);transition:width .35s}
+.panel{background:rgba(255,255,255,.94);border:5px solid white;border-radius:30px;padding:clamp(18px,4vw,32px);box-shadow:0 10px 0 rgba(100,70,150,.16);text-align:center}
+.eyebrow{display:inline-block;background:#fff0a6;color:#795100;border-radius:30px;padding:7px 15px;font-size:.9rem;font-weight:1000}
+h1{font-size:clamp(1.7rem,4vw,2.7rem);margin:13px 0 8px} .question{font-size:clamp(1.8rem,5vw,3.2rem);font-weight:1000;margin:20px 0;line-height:1.2}
+.hint{font-size:1.08rem;color:#6b6681;font-weight:700;min-height:26px}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;max-width:680px;margin:22px auto}
+.answer{border:0;border-radius:20px;padding:17px 12px;background:#e9e2ff;color:#47318d;font-size:clamp(1.3rem,3vw,2rem);font-weight:1000;cursor:pointer;box-shadow:0 6px 0 #c4b2f3;transition:.12s}
+.answer:nth-child(2n){background:#d9f4ff;box-shadow:0 6px 0 #a5ddf3}.answer:nth-child(3n){background:#ffe0ee;box-shadow:0 6px 0 #f6b7d3}.answer:hover{transform:translateY(-3px)}.answer:active{transform:translateY(3px);box-shadow:0 2px 0 #c4b2f3}.answer:disabled{cursor:default;opacity:.8}
+.feedback{font-size:1.2rem;font-weight:1000;min-height:34px;margin:12px}.good{color:#15965d}.bad{color:#d34b78}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:15px}
+button.primary{border:0;border-radius:18px;padding:14px 25px;background:#6c49d8;color:white;font-weight:1000;font-size:1.08rem;cursor:pointer;box-shadow:0 5px 0 #4930a4}
+button.primary:disabled{opacity:.45;cursor:not-allowed}
+.start-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:22px 0}
+.topic{padding:17px;border-radius:20px;background:#f2edff;font-weight:900}.topic:nth-child(2){background:#e4f7ff}.topic:nth-child(3){background:#fff0f6}.topic:nth-child(4){background:#e8fff2}
+.mascot{font-size:3.3rem;margin:8px}.small{font-size:.92rem;color:#77708c;font-weight:700}
+.hidden{display:none!important}.medals{font-size:2.2rem;letter-spacing:5px;margin:15px}
+@media(max-width:520px){.answers{gap:10px}.answer{padding:15px 7px}.pill{font-size:.9rem}}
+</style>
+</head>
+<body>
+<header><div class="logo">🌟 MATHS ADVENTURE 🌟</div><div class="sub">November & December Challenge • First Class</div></header>
+<div class="wrap">
+ <div class="top"><div class="pill">⭐ Stars: <span id="stars">0</span></div><div class="pill">🏆 Score: <span id="score">0</span></div><div class="pill">🚀 Level: <span id="level">1</span></div><div class="pill">❓ Question: <span id="count">0</span>/40</div></div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <section class="panel" id="welcome">
+  <div class="mascot">🦄</div><span class="eyebrow">READY, SET, THINK!</span>
+  <h1>Welcome to Maths Adventure!</h1>
+  <p class="hint">Travel through six fun maths worlds. Answer questions, collect stars and become a Maths Super Star!</p>
+  <div class="start-grid">
+   <div class="topic">➕ Addition<br><span class="small">Make 10 • Doubles • Add</span></div>
+   <div class="topic">➖ Subtraction<br><span class="small">Take away • Number bonds</span></div>
+   <div class="topic">📏 Length & Area<br><span class="small">Compare • Measure • Space</span></div>
+   <div class="topic">🔢 Skip Counting<br><span class="small">2s • 5s • 10s</span></div>
+   <div class="topic">📊 Data Detectives<br><span class="small">Tally • Pictograms • Graphs</span></div>
+   <div class="topic">🧠 Brain Boosters<br><span class="small">Think • Choose • Solve</span></div>
+  </div>
+  <button class="primary" onclick="startGame()">LET'S PLAY! 🎮</button>
+  <p class="small">40 questions • Four answer choices • Play at your own pace</p>
+ </section>
+ <section class="panel hidden" id="game">
+  <span class="eyebrow" id="topic">WORLD 1</span>
+  <h1 id="worldTitle">Addition Island</h1>
+  <div class="mascot" id="emoji">🍭</div>
+  <div class="question" id="question"></div>
+  <div class="hint" id="hint"></div>
+  <div class="answers" id="answers"></div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <div class="actions"><button class="primary" id="next" onclick="nextQuestion()" disabled>NEXT QUESTION ➜</button></div>
+ </section>
+ <section class="panel hidden" id="finish">
+  <div class="mascot">🏆</div><span class="eyebrow">ADVENTURE COMPLETE!</span>
+  <h1>You are a Maths Super Star!</h1>
+  <div class="medals" id="medals">🌟 🌟 🌟</div>
+  <p class="question" style="font-size:2rem">You scored <span id="finalScore">0</span> out of 40!</p>
+  <p class="hint" id="finalMessage"></p>
+  <p style="font-size:1.2rem;font-weight:900">Stars collected: <span id="finalStars">0</span> ⭐</p>
+  <button class="primary" onclick="restart()">PLAY AGAIN 🔁</button>
+ </section>
+</div>
+<script>
+const questions = [
+ // Addition
+ {w:"Addition Island",e:"🍭",t:"ADDITION • MAKE 10",q:"What is 6 + 4?",a:["8","9","10","11"],c:2,h:"Think about the number pairs that make 10."},
+ {w:"Addition Island",e:"🍭",t:"ADDITION • ANY ORDER",q:"Which gives the same total as 3 + 7?",a:["7 + 3","7 + 2","3 + 6","8 + 3"],c:0,h:"You can swap the order of the addends."},
+ {w:"Addition Island",e:"🍭",t:"ADDITION • MAKE 10",q:"5 + 2 + 5 = ?",a:["10","11","12","13"],c:2,h:"Put the 5 and 5 together first."},
+ {w:"Addition Island",e:"🍭",t:"ADDITION • DOUBLES",q:"What is double 4?",a:["6","7","8","9"],c:2,h:"Double means add the same number again."},
+ {w:"Addition Island",e:"🍭",t:"ADDITION • NEAR DOUBLES",q:"If 5 + 5 = 10, what is 5 + 6?",a:["9","10","11","12"],c:2,h:"5 + 6 is one more than 5 + 5."},
+ {w:"Addition Island",e:"🍭",t:"ADDITION • MAKE 10",q:"8 + 2 = ?",a:["9","10","11","12"],c:1,h:"How many more does 8 need to make 10?"},
+ {w:"Addition Island",e:"🍭",t:"ADDITION • NUMBER SENTENCE",q:"Which number makes this true? 7 + □ = 10",a:["2","3","4","5"],c:1,h:"Count on from 7 to 10."},
+ {w:"Addition Island",e:"🍭",t:"ADDITION • THINKING",q:"There are 4 red balloons and 6 blue balloons. How many altogether?",a:["9","10","11","12"],c:1,h:"Add the two groups together."},
+ // Subtraction
+ {w:"Subtraction Cave",e:"🦖",t:"SUBTRACTION • TAKE AWAY",q:"What is 9 − 3?",a:["5","6","7","8"],c:1,h:"Start at 9 and count back 3."},
+ {w:"Subtraction Cave",e:"🦖",t:"SUBTRACTION • NUMBER BONDS",q:"10 − 6 = ?",a:["3","4","5","6"],c:1,h:"What goes with 6 to make 10?"},
+ {w:"Subtraction Cave",e:"🦖",t:"SUBTRACTION • WITHIN 20",q:"What is 14 − 4?",a:["8","9","10","11"],c:2,h:"Take away 4 ones from 14."},
+ {w:"Subtraction Cave",e:"🦖",t:"SUBTRACTION • PARTITION",q:"15 − 5 = ?",a:["9","10","11","12"],c:1,h:"Take away the 5 ones. What is left?"},
+ {w:"Subtraction Cave",e:"🦖",t:"SUBTRACTION • THINKING",q:"There are 12 apples. 2 are eaten. How many are left?",a:["8","9","10","11"],c:2,h:"Count back 2 from 12."},
+ {w:"Subtraction Cave",e:"🦖",t:"SUBTRACTION • RELATED FACTS",q:"If 7 + 3 = 10, what is 10 − 3?",a:["6","7","8","9"],c:1,h:"Use the addition fact to help you."},
+ {w:"Subtraction Cave",e:"🦖",t:"SUBTRACTION • DIFFERENCE",q:"How many more is 9 than 5?",a:["3","4","5","6"],c:1,h:"Count up from 5 to 9."},
+ {w:"Subtraction Cave",e:"🦖",t:"SUBTRACTION • NUMBER SENTENCE",q:"18 − □ = 10. What is missing?",a:["6","7","8","9"],c:2,h:"How many must you take from 18 to leave 10?"},
+ // Length and area
+ {w:"Measuring Meadow",e:"📏",t:"LENGTH • COMPARE",q:"Which is usually the longest?",a:["A pencil","A school bus","A spoon","An eraser"],c:1,h:"Think about the length of each object."},
+ {w:"Measuring Meadow",e:"📏",t:"LENGTH • LANGUAGE",q:"A ribbon is longer than a pencil. The pencil is…",a:["longer","shorter","heavier","wider"],c:1,h:"Choose the word that compares length."},
+ {w:"Measuring Meadow",e:"📏",t:"LENGTH • ORDER",q:"Which order goes from shortest to longest?",a:["Pencil, ruler, door","Door, ruler, pencil","Ruler, pencil, door","Door, pencil, ruler"],c:0,h:"A pencil is short; a door is much taller."},
+ {w:"Measuring Meadow",e:"📏",t:"AREA • SPACE",q:"What does area tell us?",a:["How heavy it is","How much space a flat shape covers","How tall it is","How fast it moves"],c:1,h:"Area is the space that a 2D shape occupies."},
+ {w:"Measuring Meadow",e:"📏",t:"AREA • COMPARE",q:"Which shape covers more space?",a:["A small square","A large rectangle","A tiny triangle","A small circle"],c:1,h:"Look for the shape that covers the biggest space."},
+ {w:"Measuring Meadow",e:"📏",t:"MEASURE • REASON",q:"Which could you use to measure the length of your desk?",a:["Paper clips","A cup of water","A clock","A ball"],c:0,h:"Choose something you can line up along the desk."},
+ // Skip counting
+ {w:"Number Rocket",e:"🚀",t:"SKIP COUNTING • 2s",q:"2, 4, 6, __, 10. What is missing?",a:["7","8","9","12"],c:1,h:"Count forward in 2s."},
+ {w:"Number Rocket",e:"🚀",t:"SKIP COUNTING • 5s",q:"5, 10, 15, __, 25. What is missing?",a:["18","19","20","30"],c:2,h:"Add 5 each time."},
+ {w:"Number Rocket",e:"🚀",t:"SKIP COUNTING • 10s",q:"10, 20, 30, __, 50. What is missing?",a:["35","40","45","60"],c:1,h:"Count in tens."},
+ {w:"Number Rocket",e:"🚀",t:"100-SQUARE • NUMBER",q:"What is 1 more than 38?",a:["37","38","39","40"],c:2,h:"Move one number forward."},
+ {w:"Number Rocket",e:"🚀",t:"100-SQUARE • NUMBER",q:"What is 10 more than 24?",a:["25","30","34","44"],c:2,h:"On a 100-square, move down one row to add 10."},
+ {w:"Number Rocket",e:"🚀",t:"SKIP COUNTING • 2s",q:"Which number comes next? 12, 14, 16, __",a:["17","18","19","20"],c:1,h:"Keep adding 2."},
+ {w:"Number Rocket",e:"🚀",t:"SKIP COUNTING • 5s",q:"How many fingers are there on 3 hands?",a:["10","12","15","20"],c:2,h:"Count 5, 10, 15."},
+ {w:"Number Rocket",e:"🚀",t:"SKIP COUNTING • 10s",q:"What number is 10 less than 70?",a:["50","60","69","80"],c:1,h:"Count back one ten."},
+ // Data
+ {w:"Data Detective",e:"📊",t:"DATA • TALLY",q:"A tally group |||| means how many?",a:["3","4","5","6"],c:1,h:"Each line stands for one vote."},
+ {w:"Data Detective",e:"📊",t:"DATA • MOST",q:"A class votes: apples 6, bananas 3. Which fruit got the most votes?",a:["Bananas","Apples","Same number","Neither"],c:1,h:"Compare 6 and 3."},
+ {w:"Data Detective",e:"📊",t:"DATA • LEAST",q:"Cats = 2 votes, dogs = 5 votes, fish = 4 votes. Which got the fewest?",a:["Cats","Dogs","Fish","Dogs and fish"],c:0,h:"Find the smallest number."},
+ {w:"Data Detective",e:"📊",t:"DATA • TOTAL",q:"Red 3 votes and blue 4 votes. How many votes altogether?",a:["5","6","7","8"],c:2,h:"Add the two groups."},
+ {w:"Data Detective",e:"📊",t:"DATA • PICTOGRAM",q:"In a pictogram, one ⭐ means 2 children. What do ⭐⭐⭐ mean?",a:["3 children","4 children","5 children","6 children"],c:3,h:"Each star stands for 2. Count in 2s."},
+ {w:"Data Detective",e:"📊",t:"DATA • BLOCK GRAPH",q:"A block graph shows 5 blocks for red and 3 for green. How many more chose red?",a:["1","2","3","8"],c:1,h:"Find the difference between 5 and 3."},
+ {w:"Data Detective",e:"📊",t:"DATA • INTERPRET",q:"A chart shows 4 children like football and 4 like dancing. What can you say?",a:["More like football","More like dancing","The same number like both","Nobody likes either"],c:2,h:"Compare the two equal totals."},
+ {w:"Data Detective",e:"📊",t:"DATA • REASON",q:"You want to find the class's favourite fruit. What should you do first?",a:["Ask a question and collect votes","Guess the answer","Draw a picture","Count the chairs"],c:0,h:"Data begins with a question and collecting information."}
+];
+let order=[], index=0, score=0, stars=0, locked=false;
+const $=id=>document.getElementById(id);
+function startGame(){order=questions.map((_,i)=>i);index=0;score=0;stars=0;updateTop();$('welcome').classList.add('hidden');$('finish').classList.add('hidden');$('game').classList.remove('hidden');showQuestion()}
+function updateTop(){$('score').textContent=score;$('stars').textContent=stars;$('level').textContent=Math.min(6,Math.floor(index/7)+1);$('count').textContent=Math.min(index+1,40);$('bar').style.width=(index/40*100)+'%'}
+function showQuestion(){locked=false;let q=questions[order[index]];$('topic').textContent=q.t;$('worldTitle').textContent=q.w;$('emoji').textContent=q.e;$('question').textContent=q.q;$('hint').textContent='';$('feedback').textContent='';$('feedback').className='feedback';$('next').disabled=true;$('next').textContent=index===39?'SEE MY RESULTS 🏆':'NEXT QUESTION ➜';$('answers').innerHTML='';q.a.forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=a;b.onclick=()=>choose(i,b);$('answers').appendChild(b)});updateTop()}
+function choose(i,btn){if(locked)return;locked=true;let q=questions[order[index]];let all=[...$('answers').children];all.forEach(b=>b.disabled=true);if(i===q.c){score++;stars++;btn.style.background='#baf5d1';$('feedback').textContent=['Brilliant! 🌟','Fantastic thinking! 🎉','You got it! 🦄','Super maths! 🚀'][Math.floor(Math.random()*4)];$('feedback').classList.add('good')}else{btn.style.background='#ffd0df';all[q.c].style.background='#baf5d1';$('feedback').textContent='Good try! 💛 The answer is '+q.a[q.c]+'.';$('feedback').classList.add('bad')}$('hint').textContent=q.h;updateTop();$('next').disabled=false}
+function nextQuestion(){if(!locked)return;index++;if(index>=40){finish();return}showQuestion()}
+function finish(){$('game').classList.add('hidden');$('finish').classList.remove('hidden');$('bar').style.width='100%';$('finalScore').textContent=score;$('finalStars').textContent=stars;let medal=score>=36?'🏆 🌟 🏆':score>=28?'🌟 🥇 🌟':score>=20?'⭐ ⭐ ⭐':'💪 ⭐ 💪';$('medals').textContent=medal;$('finalMessage').textContent=score>=36?'Amazing work! You are a Maths Champion!':score>=28?'Wonderful effort! You know so much maths!':score>=20?'Great effort! Keep practising and you will shine even brighter!':'You finished the adventure! Practise again and collect even more stars!'}
+function restart(){ $('finish').classList.add('hidden');$('welcome').classList.remove('hidden');$('bar').style.width='0%';index=0;score=0;stars=0;updateTop()}
+</script>
+</body>
+</html>
