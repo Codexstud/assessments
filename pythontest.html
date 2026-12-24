@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INSTECH Python Assessment</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #eaf2ff, #edfffc);
+    color: #17243b;
+    line-height: 1.5;
+}
+
+header {
+    background: linear-gradient(115deg, #081d3d, #1769e8);
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.tag {
+    display: inline-block;
+    background: #18b8c4;
+    color: #062b50;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+h1 {
+    margin: 12px 0 5px;
+    font-size: 32px;
+}
+
+header p {
+    margin: 0;
+}
+
+main {
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 0 14px 40px;
+}
+
+.panel, .question {
+    background: white;
+    border: 1px solid #e1ebf7;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 5px 20px #123b6812;
+}
+
+.student {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd8e8;
+    border-radius: 9px;
+    font-size: 16px;
+}
+
+.progressrow {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin: 12px 0 8px;
+}
+
+.track {
+    height: 8px;
+    background: #e8eef7;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #1769e8, #18b8c4);
+    transition: width .2s;
+}
+
+.topic {
+    color: #087f8a;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+}
+
+.qhead {
+    display: flex;
+    gap: 10px;
+}
+
+.num {
+    min-width: 34px;
+    height: 34px;
+    background: #e8f2ff;
+    color: #0d3f91;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.qtitle {
+    font-weight: bold;
+    margin: 4px 0 12px;
+}
+
+.options {
+    display: grid;
+    gap: 8px;
+}
+
+.option {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    border: 1px solid #dce6f2;
+    border-radius: 10px;
+    padding: 11px;
+    cursor: pointer;
+    font-weight: normal;
+    margin: 0;
+}
+
+.option:hover {
+    border-color: #1769e8;
+    background: #f7faff;
+}
+
+.option input {
+    margin-top: 5px;
+    accent-color: #1769e8;
+}
+
+button {
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(100deg, #1769e8, #0d3f91);
+    color: white;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+}
+
+button:hover {
+    opacity: .9;
+}
+
+.small {
+    color: #65738a;
+    font-size: 14px;
+}
+
+#result {
+    display: none;
+    text-align: center;
+}
+
+.score {
+    font-size: 50px;
+    font-weight: bold;
+    color: #0d3f91;
+}
+
+@media(max-width:600px) {
+    .student {
+        grid-template-columns: 1fr;
+    }
+
+    .panel, .question {
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <span class="tag">INSTECH • PYTHON FUNDAMENTALS</span>
+    <h1>Problem-Solving Assessment</h1>
+    <p>Input • Output • Variables • print() • f-strings • Operators • Data Types</p>
+</header>
+
+<main>
+
+<section class="panel" id="intro">
+
+    <h2>Student Information</h2>
+
+    <div class="student">
+        <div>
+            <label>Student Name</label>
+            <input type="text" id="studentName"
+                   placeholder="Enter full name">
+        </div>
+
+        <div>
+            <label>Class</label>
+            <input type="text" id="studentClass"
+                   placeholder="Enter class">
+        </div>
+    </div>
+
+    <p class="small">
+        Read each situation carefully and select the best answer.
+        There are 20 questions. Each question carries 1 mark.
+    </p>
+
+    <div class="progressrow">
+        <span>Assessment Progress</span>
+        <span id="progressText">0 of 20 answered</span>
+    </div>
+
+    <div class="track">
+        <div class="fill" id="progress"></div>
+    </div>
+
+</section>
+
+<form id="quiz">
+
+<div id="questions"></div>
+
+<section class="panel">
+    <button type="submit">Submit Assessment</button>
+    <p class="small" style="text-align:center">
+        Your score will be displayed after submission.
+    </p>
+</section>
+
+</form>
+
+<section class="panel" id="result">
+
+    <h2>Assessment Completed!</h2>
+
+    <p id="studentResult"></p>
+
+    <div class="score" id="score"></div>
+
+    <p id="remark"></p>
+
+    <p class="small">
+        Your final score is shown above.
+    </p>
+
+</section>
+
+</main>
+
+<script>
+
+const questions = [
+
+{
+topic:"Input",
+q:"A programme asks a learner to enter their name and stores it so it can be used later. Which code does this?",
+opts:[
+"name = input('Enter your name: ')",
+"print('Enter your name: ')",
+"name = print(input)",
+"input = name('Enter your name: ')"
+],
+a:0
+},
+
+{
+topic:"Input and Data Types",
+q:"A user enters their age as 12. The programme must add 1 to calculate their age next year. What should the programme do with the input first?",
+opts:[
+"Convert it to an integer",
+"Convert it to a string",
+"Print it twice",
+"Convert it to a Boolean"
+],
+a:0
+},
+
+{
+topic:"Output and print()",
+q:"A shop programme must display the message Welcome to Bright Store on the screen. Which instruction should be used?",
+opts:[
+"input('Welcome to Bright Store')",
+"print('Welcome to Bright Store')",
+"show = 'Welcome to Bright Store'",
+"display('Welcome to Bright Store')"
+],
+a:1
+},
+
+{
+topic:"Variables",
+q:"A teacher wants to store a learner's score of 85. Which is a valid and suitable variable assignment?",
+opts:[
+"student score = 85",
+"85 = score",
+"score = 85",
+"score == 85"
+],
+a:2
+},
+
+{
+topic:"Variables and Output",
+q:"A programme stores a book price using price = 2500. Which line displays the value stored in the variable?",
+opts:[
+"print(price)",
+"input(price)",
+"print('price')",
+"price(print)"
+],
+a:0
+},
+
+{
+topic:"f-strings",
+q:"The variables are name = 'Tunde' and age = 10. Which line displays: My name is Tunde and I am 10 years old?",
+opts:[
+"print('My name is {name} and I am {age} years old')",
+"print(f'My name is {name} and I am {age} years old')",
+"print(f'My name is name and I am age years old')",
+"print(name + age)"
+],
+a:1
+},
+
+{
+topic:"Operators – Addition",
+q:"Ada has 12 red balloons and 8 blue balloons. Which expression calculates the total number of balloons?",
+opts:[
+"12 - 8",
+"12 * 8",
+"12 + 8",
+"12 / 8"
+],
+a:2
+},
+
+{
+topic:"Operators – Multiplication",
+q:"There are 6 boxes, and each box contains 4 pencils. Which expression calculates the total number of pencils?",
+opts:[
+"6 + 4",
+"6 * 4",
+"6 - 4",
+"6 / 4"
+],
+a:1
+},
+
+{
+topic:"Operators – Division",
+q:"A teacher shares 24 stickers equally among 6 pupils. Which expression calculates the number each pupil receives?",
+opts:[
+"24 // 6",
+"24 + 6",
+"24 * 6",
+"24 - 6"
+],
+a:0
+},
+
+{
+topic:"Operators – Remainder",
+q:"A programme checks whether a number is even. Which expression gives the remainder when 15 is divided by 2?",
+opts:[
+"15 / 2",
+"15 * 2",
+"15 % 2",
+"15 + 2"
+],
+a:2
+},
+
+{
+topic:"Data Types – Integer",
+q:"A game stores the number of lives as lives = 3. Which data type describes the value 3?",
+opts:[
+"str (string)",
+"int (integer)",
+"float",
+"bool (Boolean)"
+],
+a:1
+},
+
+{
+topic:"Data Types – Float",
+q:"A weighing programme stores a bag's weight as weight = 2.5. Which data type describes 2.5?",
+opts:[
+"int",
+"str",
+"float",
+"bool"
+],
+a:2
+},
+
+{
+topic:"Data Types – String and Boolean",
+q:"A login programme stores username = 'Mira' and is_logged_in = True. Which statement correctly describes these values?",
+opts:[
+"Both values are integers",
+"username is a string and is_logged_in is a Boolean",
+"username is a float and is_logged_in is a string",
+"Both values are Boolean"
+],
+a:1
+},
+
+{
+topic:"Problem Solving – Input and Calculation",
+q:"A programme asks for the length and width of a rectangular garden. The user enters 8 and 5. Which code correctly calculates and displays the area?",
+opts:[
+"length = input('Length: '); width = input('Width: '); print(length + width)",
+"length = int(input('Length: ')); width = int(input('Width: ')); area = length * width; print(area)",
+"length = print('Length: '); width = print('Width: '); area = length * width",
+"area = input(8 * 5); print('area')"
+],
+a:1
+},
+
+{
+topic:"Problem Solving – f-string and Variables",
+q:"A cinema programme stores film = 'Space Adventure' and tickets = 3. Which line displays: You booked 3 tickets for Space Adventure.",
+opts:[
+"print(f'You booked {tickets} tickets for {film}.')",
+"print('You booked tickets for film.')",
+"print(f'You booked tickets for {tickets} and {film}')",
+"input(f'You booked {tickets} tickets for {film}.')"
+],
+a:0
+},
+
+{
+topic:"Operators – Order of Operations",
+q:"A programme runs total = 4 + 3 * 2. What value is stored in total?",
+opts:[
+"14",
+"10",
+"12",
+"9"
+],
+a:1
+},
+
+{
+topic:"Data Types – Type Conversion",
+q:"A user enters the number of books as '7'. The programme needs to multiply this value by 3. Which conversion should be used?",
+opts:[
+"str('7')",
+"float('seven')",
+"int('7')",
+"bool('7')"
+],
+a:2
+},
+
+{
+topic:"Output – Displaying Multiple Values",
+q:"A programme stores name = 'Zara' and score = 18. Which instruction displays both values on the same line?",
+opts:[
+"print(name, score)",
+"input(name, score)",
+"print = name, score",
+"name + score"
+],
+a:0
+},
+
+{
+topic:"Operators – Comparison",
+q:"A game awards a badge when a player's score is at least 50. Which condition checks this correctly?",
+opts:[
+"score = 50",
+"score < 50",
+"score >= 50",
+"score + 50"
+],
+a:2
+},
+
+{
+topic:"Problem Solving – Input, Variables and Output",
+q:"A snack shop asks for the price of one snack and the number bought. Which code correctly calculates and displays the amount to pay?",
+opts:[
+"price = input('Price: '); quantity = input('Quantity: '); print(price + quantity)",
+"price = float(input('Price: ')); quantity = int(input('Quantity: ')); total = price * quantity; print(f'Total: {total}')",
+"price = print('Price: '); quantity = print('Quantity: '); print(price * quantity)",
+"total = input('Price: ') * input('Quantity: '); print('total')"
+],
+a:1
+}
+
+];
+
+// DISPLAY QUESTIONS
+
+const root = document.getElementById("questions");
+
+questions.forEach((q, i) => {
+
+    const section = document.createElement("section");
+    section.className = "question";
+
+    const options = q.opts.map((option, j) => `
+        <label class="option">
+            <input type="radio" name="q${i}" value="${j}">
+            <span>${String.fromCharCode(65+j)}. ${option
+                .replace(/</g,"&lt;")
+                .replace(/>/g,"&gt;")}</span>
+        </label>
+    `).join("");
+
+    section.innerHTML = `
+        <div class="topic">${q.topic}</div>
+
+        <div class="qhead">
+            <div class="num">${i+1}</div>
+            <div class="qtitle">${q.q}</div>
+        </div>
+
+        <div class="options">${options}</div>
+    `;
+
+    root.appendChild(section);
+
+});
+
+// PROGRESS TRACKER
+
+function updateProgress() {
+
+    const count = questions.filter((q,i) =>
+        document.querySelector(`input[name="q${i}"]:checked`)
+    ).length;
+
+    document.getElementById("progressText").textContent =
+        `${count} of 20 answered`;
+
+    document.getElementById("progress").style.width =
+        (count / 20 * 100) + "%";
+}
+
+document.getElementById("quiz").addEventListener(
+    "change", updateProgress
+);
+
+// AUTOMATIC MARKING
+
+document.getElementById("quiz").addEventListener(
+"submit", function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById("studentName").value.trim();
+    const cls = document.getElementById("studentClass").value.trim();
+
+    if (!name) {
+        alert("Please enter the student name.");
+        document.getElementById("studentName").focus();
+        return;
+    }
+
+    const answered = questions.filter((q,i) =>
+        document.querySelector(`input[name="q${i}"]:checked`)
+    ).length;
+
+    if (answered < 20) {
+        if (!confirm(
+            `You have answered ${answered} out of 20 questions. Submit anyway?`
+        )) return;
+    }
+
+    let score = 0;
+
+    questions.forEach((q,i) => {
+
+        const selected = document.querySelector(
+            `input[name="q${i}"]:checked`
+        );
+
+        if (selected && Number(selected.value) === q.a) {
+            score++;
+        }
+
+    });
+
+    document.getElementById("studentResult").textContent =
+        `${name}${cls ? " • " + cls : ""}`;
+
+    document.getElementById("score").textContent =
+        `${score} / 20`;
+
+    document.getElementById("remark").textContent =
+        score >= 18 ? "Excellent work!" :
+        score >= 15 ? "Very good effort!" :
+        score >= 11 ? "Good effort! Keep practising." :
+        "Keep learning and practise more.";
+
+    document.getElementById("quiz").style.display = "none";
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("result").style.display = "block";
+
+    window.scrollTo({top:0, behavior:"smooth"});
+
+});
+
+</script>
+
+</body>
+</html>
